@@ -1,0 +1,221 @@
+/* ============================================================
+   match_examples.css  —  Task 3: Match expressions with examples
+   Extends base.css · do not duplicate base tokens or resets
+   ============================================================ */
+
+/* ── Asymmetric two-column grid ──────────────────────────── */
+.examples-grid {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap:     var(--gap-md);
+  align-items: start;
+}
+
+/* ── Column shell ────────────────────────────────────────── */
+.examples-col {
+  display:        flex;
+  flex-direction: column;
+  gap:            6px;
+  background:     var(--card-bg);
+  border-radius:  var(--radius-md);
+  padding:        12px;
+  border:         1px solid var(--border);
+  max-height:     72vh;
+  overflow-y:     auto;
+  overflow-x:     hidden;
+}
+
+/* pin column headers above the scroll area */
+.examples-col .col-header {
+  position:   sticky;
+  top:        0;
+  background: var(--card-bg);
+  z-index:    2;
+  padding-bottom: 8px;
+  margin-bottom:  2px;
+}
+
+/* thin scrollbar */
+.examples-col::-webkit-scrollbar       { width: 4px; }
+.examples-col::-webkit-scrollbar-track { background: transparent; }
+.examples-col::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.examples-col::-webkit-scrollbar-thumb:hover { background: var(--ui-main); }
+
+/* reuse .col-header from match_halves via base – same class name */
+.col-header {
+  font-size:      0.72rem;
+  font-weight:    700;
+  color:          var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 6px;
+  border-bottom:  1px solid rgba(0, 0, 0, 0.06);
+  margin-bottom:  2px;
+}
+
+/* ── Left column: expression chips ──────────────────────── */
+.expr-chip {
+  /* inherits .chip from base.css */
+  width:         100%;
+  border-radius: var(--radius-sm);
+  font-size:     0.78rem;
+  text-align:    left;
+}
+
+.expr-chip.matched {
+  opacity:        0.4;
+  cursor:         default;
+  border-style:   dashed;
+  pointer-events: none;
+}
+
+/* ── Right column: example cards ────────────────────────── */
+.example-card {
+  display:        flex;
+  flex-direction: column;
+  gap:            6px;
+  padding:        10px 12px;
+  border-radius:  var(--radius-sm);
+  border:         1.5px solid var(--border);
+  background:     var(--surface);
+  transition:     border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.example-card.targetable {
+  border-color: var(--ui-main);
+  background:   rgba(34, 44, 175, 0.04);
+  box-shadow:   0 0 0 2px rgba(34, 44, 175, 0.12);
+}
+
+.example-card.over {
+  border-color: var(--ui-main);
+  background:   #edf2ff;
+}
+
+.example-card.correct {
+  border-color: var(--correct);
+  background:   var(--correct-bg);
+}
+
+.example-card.wrong {
+  border-color: var(--wrong);
+  background:   var(--wrong-bg);
+  animation:    shake 0.35s ease;
+}
+
+/* ── Drop slot inside each card ──────────────────────────── */
+.example-slot {
+  min-height:    32px;
+  padding:       4px 8px;
+  border-radius: var(--radius-sm);
+  border:        1.5px dashed var(--border);
+  background:    rgba(255, 255, 255, 0.7);
+  display:       flex;
+  align-items:   center;
+  font-size:     0.75rem;
+  font-weight:   600;
+  color:         var(--text-muted);
+  transition:    border-color 0.15s, background 0.15s;
+  cursor:        pointer;
+}
+
+/* placeholder text shown before anything is dropped */
+.example-slot::before {
+  content: attr(data-placeholder);
+  font-weight: 400;
+  font-style:  italic;
+  color:       var(--text-soft);
+  font-size:   0.7rem;
+}
+
+/* hide placeholder once a chip is placed */
+.example-slot.filled::before {
+  display: none;
+}
+
+.example-slot.filled {
+  border-style:  solid;
+  border-color:  var(--ui-main);
+  background:    rgba(34, 44, 175, 0.06);
+  color:         var(--ui-main);
+  font-size:     0.75rem;
+}
+
+.example-card.correct .example-slot {
+  border-color: var(--correct);
+  background:   rgba(47, 163, 107, 0.08);
+  color:        var(--correct);
+}
+
+.example-card.wrong .example-slot {
+  border-color: var(--wrong);
+  background:   rgba(229, 57, 53, 0.08);
+  color:        var(--wrong);
+}
+
+/* ── Example sentence text ───────────────────────────────── */
+.example-text {
+  font-size:   0.8rem;
+  color:       var(--text-muted);
+  line-height: 1.55;
+  font-style:  italic;
+}
+
+/* emphasise quoted speech */
+.example-text em {
+  color:      var(--text-main);
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* ── Score detail list (teacher report) ──────────────────── */
+.score-detail {
+  display:        flex;
+  flex-direction: column;
+  gap:            4px;
+  margin-top:     4px;
+}
+
+.score-detail-row {
+  display:       flex;
+  gap:           8px;
+  font-size:     0.72rem;
+  align-items:   center;
+  padding:       3px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.score-detail-row.correct { background: var(--correct-bg); color: var(--correct); }
+.score-detail-row.wrong   { background: var(--wrong-bg);   color: var(--wrong);   }
+
+.score-detail-row .detail-expr {
+  font-weight: 600;
+  flex:        1;
+}
+
+.score-detail-row .detail-icon {
+  font-size:   0.85rem;
+  flex-shrink: 0;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .examples-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .col-expressions {
+    order: 1;
+  }
+
+  .col-examples {
+    order: 2;
+  }
+}
+
+/* ── Drag-over state (JS adds .over to the slot, not the card) ─── */
+.example-slot.over {
+  border-color: var(--ui-main);
+  background:   #edf2ff;
+  box-shadow:   0 0 0 2px rgba(34, 44, 175, 0.18);
+}

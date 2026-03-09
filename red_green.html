@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 1 · Green Flag or Red Flag?</title>
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="red_green.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Header ────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="title">Green Flag or Red Flag?</div>
+      <div class="subtitle">Task 1 of 3 · Relationship English</div>
+    </div>
+
+    <!-- step breadcrumb -->
+    <nav class="task-nav" aria-label="Task progress">
+      <div class="task-nav-step active" aria-current="step">
+        <span class="step-dot">1</span>
+        <div class="status-pill timer-pill">
+          Time: <span id="timer-display">0:00</span>
+        </div>
+      </div>
+      <div class="task-nav-sep"></div>
+      <div class="task-nav-step">
+        <span class="step-dot">2</span>
+      </div>
+      <div class="task-nav-sep"></div>
+      <div class="task-nav-step">
+        <span class="step-dot">3</span>
+      </div>
+    </nav>
+
+    <div class="controls">
+      <button id="btn-reset"  class="btn-secondary">Reset</button>
+      <button id="btn-check"  class="btn-primary"   disabled>Check</button>
+      <button id="btn-next"   class="btn-next">Next task →</button>
+    </div>
+  </header>
+
+  <!-- ── Instructions ──────────────────────────────────────── -->
+  <p class="instructions" id="instructions">
+    <!-- filled by red_green.js from expressions.json -->
+  </p>
+
+  <!-- ── Word pool ─────────────────────────────────────────── -->
+  <div class="pool-wrapper">
+    <div class="pool-label">Words to sort</div>
+    <div class="word-pool" id="word-pool" role="list">
+      <!-- .chip elements injected by red_green.js -->
+    </div>
+  </div>
+
+  <!-- ── Flag columns ──────────────────────────────────────── -->
+  <div class="flag-columns">
+
+    <div class="flag-column green-column" id="col-green"
+         role="region" aria-label="Green Flag column">
+      <div class="column-header">
+        <span class="column-icon">🟢</span>
+        <span class="column-title" id="green-label">Green Flag</span>
+      </div>
+      <div class="drop-zone" id="drop-green" role="list"
+           data-category="green" aria-label="Drop green flags here">
+        <!-- accepted chips land here -->
+      </div>
+    </div>
+
+    <div class="flag-column red-column" id="col-red"
+         role="region" aria-label="Red Flag column">
+      <div class="column-header">
+        <span class="column-icon">🔴</span>
+        <span class="column-title" id="red-label">Red Flag</span>
+      </div>
+      <div class="drop-zone" id="drop-red" role="list"
+           data-category="red" aria-label="Drop red flags here">
+        <!-- accepted chips land here -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Score summary (shown on completion) ───────────────── -->
+  <div class="score-summary" id="score-summary" aria-live="polite">
+    <div class="score-headline" id="score-headline"></div>
+    <div class="score-row" id="score-row"></div>
+    <button class="score-copy-btn" id="btn-copy">Copy result for teacher</button>
+  </div>
+
+  <!-- ── Bottom bar ────────────────────────────────────────── -->
+  <div class="bottom-bar">
+    <div class="status-bar">
+      <div class="status-main">
+        <div class="status-pill">
+          Sorted: <span id="sorted-count">0</span>/<span id="total-count">0</span>
+        </div>
+      </div>
+      <div class="status-message" id="status-message" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="footer-note">Drag each word into the correct column, then press "Check".</div>
+
+</div><!-- /.app -->
+
+<script src="data.js"></script>
+<script src="utils.js"></script>
+<script src="red_green.js"></script>
+</body>
+</html>

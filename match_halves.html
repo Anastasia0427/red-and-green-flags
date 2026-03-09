@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 2 · Match the Expression Halves</title>
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="match_halves.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Header ────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="title">Match the Expression Halves</div>
+      <div class="subtitle">Task 2 of 3 · Relationship English</div>
+    </div>
+
+    <!-- step breadcrumb -->
+    <nav class="task-nav" aria-label="Task progress">
+      <div class="task-nav-step done">
+        <span class="step-dot">✓</span>
+        <div class="status-pill timer-pill">
+          Time: <span id="timer-display">0:00</span>
+        </div>
+      </div>
+      <div class="task-nav-sep"></div>
+      <div class="task-nav-step active" aria-current="step">
+        <span class="step-dot">2</span>
+      </div>
+      <div class="task-nav-sep"></div>
+      <div class="task-nav-step">
+        <span class="step-dot">3</span>
+      </div>
+    </nav>
+
+    <div class="controls">
+      <button id="btn-reset"  class="btn-secondary">Reset</button>
+      <button id="btn-check"  class="btn-primary"   disabled>Check</button>
+      <button id="btn-next"   class="btn-next">Next task →</button>
+    </div>
+  </header>
+
+  <!-- ── Instructions ──────────────────────────────────────── -->
+  <p class="instructions" id="instructions">
+    <!-- filled by match_halves.js from expressions.json -->
+  </p>
+
+  <!-- ── Two-column matching grid ──────────────────────────── -->
+  <div class="halves-grid">
+
+    <!-- Left: part1 chips (draggable / clickable) -->
+    <div class="halves-col col-left" id="col-left"
+         role="list" aria-label="Expression beginnings">
+      <div class="col-header">Beginning</div>
+      <!-- .half-chip[data-id] elements injected by match_halves.js -->
+    </div>
+
+    <!-- Right: part2 drop targets -->
+    <div class="halves-col col-right" id="col-right"
+         role="list" aria-label="Expression endings">
+      <div class="col-header">Ending</div>
+      <!-- .half-slot[data-id] elements injected by match_halves.js -->
+    </div>
+
+  </div>
+
+  <!-- ── Score summary (shown on completion) ───────────────── -->
+  <div class="score-summary" id="score-summary" aria-live="polite">
+    <div class="score-headline" id="score-headline"></div>
+    <div class="score-row" id="score-row"></div>
+    <button class="score-copy-btn" id="btn-copy">Copy result for teacher</button>
+  </div>
+
+  <!-- ── Bottom bar ────────────────────────────────────────── -->
+  <div class="bottom-bar">
+    <div class="status-bar">
+      <div class="status-main">
+        <div class="status-pill">
+          Matched: <span id="matched-count">0</span>/<span id="total-count">0</span>
+        </div>
+      </div>
+      <div class="status-message" id="status-message" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="footer-note">Click or drag a beginning, then click or drop it onto its ending.</div>
+
+</div><!-- /.app -->
+
+<script src="data.js"></script>
+<script src="utils.js"></script>
+<script src="match_halves.js"></script>
+</body>
+</html>

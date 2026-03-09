@@ -1,0 +1,517 @@
+/* ============================================================
+   base.css  — shared foundation for all three tasks
+   Relationship English · red_green / match_halves / match_examples
+   ============================================================ */
+
+/* ── Google Font ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+
+/* ── Design tokens ───────────────────────────────────────── */
+:root {
+  /* palette */
+  --bg-outer:    #D7DAFF;
+  --bg-light:    rgba(34, 44, 175, 0.12);
+  --ui-main:     #222CAF;
+  --ui-hover:    #1a2290;
+  --text-main:   #0F1565;
+  --text-muted:  #5b6a87;
+  --text-soft:   #8591a8;
+  --card-bg:     #ffffff;
+  --border:      #d1ddff;
+  --surface:     #f5f7ff;
+  --surface-alt: #f1f5ff;
+
+  /* feedback */
+  --correct:     #2fa36b;
+  --correct-bg:  #e5f7ef;
+  --wrong:       #e53935;
+  --wrong-bg:    #ffe8e6;
+  --pending:     #f59e0b;
+
+  /* radii & shadows */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.12);
+  --shadow-btn:  0 4px 10px rgba(0, 0, 0, 0.20);
+  --shadow-lift: 0 6px 12px rgba(0, 0, 0, 0.25);
+
+  /* spacing rhythm */
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 14px;
+  --gap-lg: 20px;
+}
+
+
+/* ── Reset ───────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin:     0;
+  padding:    0;
+}
+
+button {
+  font-family: inherit;
+  cursor:      pointer;
+}
+
+
+/* ── Body ────────────────────────────────────────────────── */
+body {
+  min-height:   100vh;
+  overflow-y:   auto;
+  overflow-x:   hidden;
+  background:   var(--bg-outer);
+  padding:      16px 0;
+  display:      flex;
+  justify-content: center;
+  align-items:  flex-start;
+  color:        var(--text-main);
+  font-family:  'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size:    14px;
+  line-height:  1.5;
+}
+
+body,
+body * {
+  font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+
+/* ── App shell ───────────────────────────────────────────── */
+.app {
+  width:            100%;
+  max-width:        1040px;
+  background:       rgba(255, 255, 255, 0.92);
+  border-radius:    var(--radius-lg);
+  box-shadow:       var(--shadow-card);
+  padding:          20px 20px 16px;
+  border:           2px solid rgba(255, 255, 255, 0.8);
+  display:          flex;
+  flex-direction:   column;
+  gap:              var(--gap-md);
+  margin:           0 12px 12px;
+}
+
+
+/* ── App header ──────────────────────────────────────────── */
+.app-header {
+  flex-shrink: 0;
+  display:     flex;
+  justify-content: space-between;
+  align-items: center;
+  gap:         var(--gap-md);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 10px;
+}
+
+.header-left {
+  display:        flex;
+  flex-direction: column;
+  gap:            2px;
+}
+
+.title {
+  font-size:   1.15rem;
+  font-weight: 600;
+  color:       var(--ui-main);
+}
+
+.subtitle {
+  font-size:   0.7rem;
+  font-weight: 400;
+  color:       var(--text-muted);
+}
+
+
+/* ── Task-progress breadcrumb ────────────────────────────── */
+.task-nav {
+  display:     flex;
+  align-items: center;
+  gap:         var(--gap-xs);
+  flex-shrink: 0;
+}
+
+.task-nav-step {
+  display:     flex;
+  align-items: center;
+  gap:         var(--gap-xs);
+  font-size:   0.72rem;
+  color:       var(--text-muted);
+  font-weight: 500;
+}
+
+.task-nav-step .step-dot {
+  width:         28px;
+  height:        28px;
+  border-radius: 50%;
+  border:        2px solid var(--border);
+  background:    var(--surface-alt);
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  font-size:     0.7rem;
+  font-weight:   700;
+  color:         var(--text-muted);
+  transition:    background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.task-nav-step.active .step-dot {
+  background:    var(--ui-main);
+  border-color:  var(--ui-main);
+  color:         #fff;
+}
+
+.task-nav-step.done .step-dot {
+  background:    var(--correct);
+  border-color:  var(--correct);
+  color:         #fff;
+}
+
+.task-nav-sep {
+  width:      18px;
+  height:     2px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+
+/* ── Controls / buttons ──────────────────────────────────── */
+.controls {
+  display:        flex;
+  flex-wrap:      wrap;
+  gap:            var(--gap-sm);
+  align-items:    center;
+  justify-content: flex-end;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-next {
+  border:        none;
+  border-radius: var(--radius-pill);
+  padding:       7px 18px;
+  font-size:     0.83rem;
+  font-weight:   600;
+  transition:    transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+}
+
+.btn-primary {
+  background:  var(--ui-main);
+  color:       #fff;
+  box-shadow:  var(--shadow-btn);
+}
+
+.btn-primary:hover {
+  background:  var(--ui-hover);
+  transform:   translateY(-1px);
+  box-shadow:  var(--shadow-lift);
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  color:      var(--ui-main);
+  border:     1px solid rgba(0, 0, 0, 0.07);
+}
+
+.btn-secondary:hover {
+  background: #e2ebff;
+}
+
+.btn-next {
+  background:  var(--correct);
+  color:       #fff;
+  box-shadow:  0 4px 10px rgba(47, 163, 107, 0.35);
+  display:     none; /* shown by JS after all correct */
+}
+
+.btn-next:hover {
+  background: #259059;
+  transform:  translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor:  not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+
+/* ── Instructions band ───────────────────────────────────── */
+.instructions {
+  font-size:   0.8rem;
+  color:       var(--text-muted);
+  background:  var(--bg-light);
+  border-radius: var(--radius-sm);
+  padding:     8px 12px;
+  border-left: 3px solid var(--ui-main);
+}
+
+
+/* ── Generic chip / draggable item ──────────────────────── */
+.chip {
+  display:       inline-flex;
+  align-items:   center;
+  gap:           6px;
+  padding:       6px 12px;
+  border-radius: var(--radius-pill);
+  font-size:     0.83rem;
+  font-weight:   500;
+  background:    var(--surface);
+  border:        1.5px solid var(--border);
+  color:         var(--text-main);
+  cursor:        grab;
+  user-select:   none;
+  transition:    background 0.15s, border-color 0.15s,
+                 transform 0.12s, box-shadow 0.12s, opacity 0.15s;
+}
+
+.chip:hover {
+  background:   var(--surface-alt);
+  border-color: var(--ui-main);
+  transform:    translateY(-1px);
+  box-shadow:   0 4px 8px rgba(0, 0, 0, 0.10);
+}
+
+.chip.dragging {
+  opacity:    0.65;
+  transform:  scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+  cursor:     grabbing;
+  z-index:    999;
+}
+
+.chip.selected {
+  border-color: var(--ui-main);
+  background:   rgba(34, 44, 175, 0.08);
+  box-shadow:   0 0 0 2px rgba(34, 44, 175, 0.25);
+}
+
+.chip.placed {
+  cursor:  default;
+  opacity: 0.6;
+}
+
+/* feedback states on chips */
+.chip.correct {
+  background:   var(--correct-bg);
+  border-color: var(--correct);
+  color:        var(--correct);
+  cursor:       default;
+}
+
+.chip.wrong {
+  background:     var(--wrong-bg);
+  border-color:   var(--wrong);
+  color:          var(--wrong);
+  animation:      shake 0.35s ease;
+  cursor:         default;
+  pointer-events: none;
+}
+
+
+/* ── Drop zone ───────────────────────────────────────────── */
+.drop-zone {
+  min-height:    44px;
+  padding:       6px;
+  border-radius: var(--radius-md);
+  border:        2px dashed var(--border);
+  background:    #f8f9ff;
+  transition:    border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.drop-zone.over {
+  border-color: var(--ui-main);
+  background:   #edf2ff;
+  box-shadow:   0 0 0 2px rgba(34, 44, 175, 0.12);
+}
+
+.drop-zone.correct {
+  border-color: var(--correct);
+  background:   var(--correct-bg);
+}
+
+.drop-zone.wrong {
+  border-color: var(--wrong);
+  background:   var(--wrong-bg);
+}
+
+
+/* ── Status / score bar ──────────────────────────────────── */
+.bottom-bar {
+  flex-shrink: 0;
+  display:     flex;
+  justify-content: space-between;
+  align-items: center;
+  gap:         var(--gap-md);
+  padding-top: 10px;
+  border-top:  1px solid rgba(0, 0, 0, 0.06);
+}
+
+.status-bar {
+  flex:        1;
+  display:     flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size:   0.78rem;
+  color:       var(--text-muted);
+  flex-wrap:   wrap;
+  gap:         var(--gap-sm);
+}
+
+.status-main {
+  display:     flex;
+  gap:         var(--gap-sm);
+  align-items: center;
+  flex-wrap:   wrap;
+}
+
+.status-pill {
+  padding:       3px 10px;
+  border-radius: var(--radius-pill);
+  background:    var(--surface-alt);
+  border:        1px solid var(--border);
+  font-size:     0.72rem;
+  white-space:   nowrap;
+}
+
+.status-message {
+  min-height: 1.2em;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.status-message.ok    { color: var(--correct); }
+.status-message.error { color: var(--wrong);   }
+
+
+/* ── Score summary (for teacher copy) ───────────────────── */
+.score-summary {
+  display:       none;    /* shown by JS on task complete */
+  flex-direction: column;
+  gap:           var(--gap-sm);
+  background:    var(--bg-light);
+  border-radius: var(--radius-md);
+  padding:       14px 16px;
+  border:        1px solid var(--border);
+  font-size:     0.82rem;
+  color:         var(--text-main);
+}
+
+.score-summary.visible { display: flex; }
+
+.score-headline {
+  font-size:   1rem;
+  font-weight: 700;
+  color:       var(--ui-main);
+}
+
+.score-row {
+  display:       flex;
+  gap:           var(--gap-md);
+  flex-wrap:     wrap;
+}
+
+.score-tag {
+  padding:       4px 10px;
+  border-radius: var(--radius-pill);
+  font-size:     0.72rem;
+  font-weight:   600;
+}
+
+.score-tag.correct { background: var(--correct-bg); color: var(--correct); }
+.score-tag.wrong   { background: var(--wrong-bg);   color: var(--wrong);   }
+.score-tag.total   { background: var(--surface-alt); color: var(--ui-main); border: 1px solid var(--border); }
+
+.score-copy-btn {
+  align-self:    flex-start;
+  border:        none;
+  border-radius: var(--radius-pill);
+  padding:       5px 14px;
+  font-size:     0.75rem;
+  font-weight:   600;
+  background:    var(--ui-main);
+  color:         #fff;
+  transition:    background 0.15s;
+}
+
+.score-copy-btn:hover { background: var(--ui-hover); }
+
+
+/* ── Footer ──────────────────────────────────────────────── */
+.footer-note {
+  flex-shrink: 0;
+  font-size:   0.68rem;
+  color:       var(--text-soft);
+  text-align:  right;
+  margin-top:  2px;
+}
+
+
+/* ── Utility: shake animation ────────────────────────────── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-5px); }
+  40%       { transform: translateX(5px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+/* ── Utility: pop-in animation ───────────────────────────── */
+@keyframes pop-in {
+  0%   { transform: scale(0.85); opacity: 0; }
+  70%  { transform: scale(1.05); }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+.pop-in { animation: pop-in 0.25s ease forwards; }
+
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .app {
+    padding: 16px 14px 12px;
+    margin:  0 8px 8px;
+    gap:     12px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            10px;
+  }
+
+  .task-nav { align-self: flex-start; }
+
+  .controls {
+    justify-content: flex-start;
+  }
+
+  .bottom-bar {
+    flex-direction: column;
+    align-items:    flex-start;
+  }
+
+  .title    { font-size: 1rem; }
+  .subtitle { font-size: 0.65rem; }
+}
+
+/* ── Timer pill ─────────────────────────────────────────── */
+.timer-pill {
+  font-variant-numeric: tabular-nums;   /* digits don't shift width */
+  min-width: 4.5rem;
+}
+
+.timer-pill.running #timer-display {
+  color: var(--ui-main);
+}
+
+.timer-pill.stopped #timer-display {
+  color: var(--text-muted);
+}

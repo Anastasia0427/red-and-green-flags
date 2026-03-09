@@ -1,0 +1,158 @@
+/* ============================================================
+   red_green.css  —  Task 1: Sort into Green / Red flags
+   Extends base.css · do not duplicate base tokens or resets
+   ============================================================ */
+
+/* ── Word pool ───────────────────────────────────────────── */
+.pool-wrapper {
+  display:        flex;
+  flex-direction: column;
+  gap:            6px;
+}
+
+.pool-label {
+  font-size:   0.72rem;
+  font-weight: 600;
+  color:       var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.word-pool {
+  display:        flex;
+  flex-wrap:      wrap;
+  gap:            8px;
+  min-height:     48px;
+  padding:        10px 12px;
+  background:     var(--surface);
+  border-radius:  var(--radius-md);
+  border:         1.5px dashed var(--border);
+  transition:     border-color 0.2s, background 0.2s;
+}
+
+/* dim the pool when all chips have been placed */
+.word-pool:empty {
+  border-style: dashed;
+  background:   rgba(245, 247, 255, 0.5);
+}
+
+/* ── Flag columns layout ─────────────────────────────────── */
+.flag-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap:     var(--gap-md);
+}
+
+/* ── Individual column ───────────────────────────────────── */
+.flag-column {
+  display:        flex;
+  flex-direction: column;
+  gap:            8px;
+  border-radius:  var(--radius-md);
+  padding:        12px;
+  border:         2px solid transparent;
+  transition:     border-color 0.2s, background 0.2s;
+}
+
+.green-column {
+  background:   rgba(47, 163, 107, 0.06);
+  border-color: rgba(47, 163, 107, 0.25);
+}
+
+.red-column {
+  background:   rgba(229, 57, 53, 0.06);
+  border-color: rgba(229, 57, 53, 0.25);
+}
+
+/* ── Column header ───────────────────────────────────────── */
+.column-header {
+  display:     flex;
+  align-items: center;
+  gap:         6px;
+}
+
+.column-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.column-title {
+  font-size:   0.9rem;
+  font-weight: 700;
+  color:       var(--text-main);
+}
+
+/* ── Drop zones inside columns ───────────────────────────── */
+.green-column .drop-zone {
+  border-color: rgba(47, 163, 107, 0.35);
+  background:   rgba(47, 163, 107, 0.04);
+  min-height:   80px;
+  display:      flex;
+  flex-wrap:    wrap;
+  gap:          6px;
+  align-content: flex-start;
+}
+
+.red-column .drop-zone {
+  border-color: rgba(229, 57, 53, 0.35);
+  background:   rgba(229, 57, 53, 0.04);
+  min-height:   80px;
+  display:      flex;
+  flex-wrap:    wrap;
+  gap:          6px;
+  align-content: flex-start;
+}
+
+.green-column .drop-zone.over {
+  border-color: var(--correct);
+  background:   var(--correct-bg);
+}
+
+.red-column .drop-zone.over {
+  border-color: var(--wrong);
+  background:   var(--wrong-bg);
+}
+
+/* ── Chips inside drop zones inherit column colour ───────── */
+.green-column .chip {
+  border-color: rgba(47, 163, 107, 0.5);
+  background:   rgba(47, 163, 107, 0.08);
+}
+
+.red-column .chip {
+  border-color: rgba(229, 57, 53, 0.4);
+  background:   rgba(229, 57, 53, 0.07);
+}
+
+/* override base .chip.correct / .chip.wrong for column chips */
+.green-column .chip.correct {
+  background:   var(--correct-bg);
+  border-color: var(--correct);
+  color:        var(--correct);
+}
+
+.red-column .chip.correct {
+  background:   var(--correct-bg);
+  border-color: var(--correct);
+  color:        var(--correct);
+}
+
+.flag-column .chip.wrong {
+  background:   var(--wrong-bg);
+  border-color: var(--wrong);
+  color:        var(--wrong);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .flag-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Click-to-place: highlight drop zones when a chip is selected ── */
+.drop-zone.targetable {
+  border-color: var(--ui-main);
+  background:   rgba(34, 44, 175, 0.06);
+  box-shadow:   0 0 0 3px rgba(34, 44, 175, 0.15);
+}

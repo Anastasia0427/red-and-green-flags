@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 3 · Match the Expressions with Examples</title>
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="match_examples.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Header ────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="title">Match the Expression with Its Example</div>
+      <div class="subtitle">Task 3 of 3 · Relationship English</div>
+    </div>
+
+    <!-- step breadcrumb -->
+    <nav class="task-nav" aria-label="Task progress">
+      <div class="task-nav-step done">
+        <span class="step-dot">✓</span>
+        <div class="status-pill timer-pill">
+          Time: <span id="timer-display">0:00</span>
+        </div>
+      </div>
+      <div class="task-nav-sep"></div>
+      <div class="task-nav-step done">
+        <span class="step-dot">✓</span>
+      </div>
+      <div class="task-nav-sep"></div>
+      <div class="task-nav-step active" aria-current="step">
+        <span class="step-dot">3</span>
+      </div>
+    </nav>
+
+    <div class="controls">
+      <button id="btn-reset"  class="btn-secondary">Reset</button>
+      <button id="btn-check"  class="btn-primary"   disabled>Check</button>
+      <button id="btn-finish" class="btn-next">Finish &amp; see results ✓</button>
+    </div>
+  </header>
+
+  <!-- ── Instructions ──────────────────────────────────────── -->
+  <p class="instructions" id="instructions">
+    <!-- filled by match_examples.js from expressions.json -->
+  </p>
+
+  <!-- ── Main matching area ────────────────────────────────── -->
+  <div class="examples-grid">
+
+    <!-- Left: expression chips (draggable / clickable) -->
+    <div class="examples-col col-expressions" id="col-expressions"
+         role="list" aria-label="Expressions">
+      <div class="col-header">Expression</div>
+      <!-- .expr-chip[data-id] elements injected by match_examples.js -->
+    </div>
+
+    <!-- Right: example cards with drop zones -->
+    <div class="examples-col col-examples" id="col-examples"
+         role="list" aria-label="Usage examples">
+      <div class="col-header">Example of use</div>
+      <!-- .example-card[data-id] elements injected by match_examples.js
+           Each card contains:
+             .example-slot  ← drop zone for the matching chip
+             .example-text  ← the example sentence  -->
+    </div>
+
+  </div>
+
+  <!-- ── Score summary (shown on completion) ───────────────── -->
+  <div class="score-summary" id="score-summary" aria-live="polite">
+    <div class="score-headline" id="score-headline"></div>
+    <div class="score-row"     id="score-row"></div>
+    <div class="score-detail"  id="score-detail"></div>
+    <button class="score-copy-btn" id="btn-copy">Copy full result for teacher</button>
+  </div>
+
+  <!-- ── Bottom bar ────────────────────────────────────────── -->
+  <div class="bottom-bar">
+    <div class="status-bar">
+      <div class="status-main">
+        <div class="status-pill">
+          Matched: <span id="matched-count">0</span>/<span id="total-count">0</span>
+        </div>
+        <div class="status-pill">
+          Score: <span id="score-live">—</span>
+        </div>
+      </div>
+      <div class="status-message" id="status-message" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="footer-note">Click or drag each expression onto the example that shows it in use.</div>
+
+</div><!-- /.app -->
+
+<script src="data.js"></script>
+<script src="utils.js"></script>
+<script src="match_examples.js"></script>
+</body>
+</html>

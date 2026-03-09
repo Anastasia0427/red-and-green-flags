@@ -1,0 +1,190 @@
+/* ============================================================
+   match_halves.css  —  Task 2: Match expression halves
+   Extends base.css · do not duplicate base tokens or resets
+   ============================================================ */
+
+/* ── Two-column grid ─────────────────────────────────────── */
+.halves-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap:     var(--gap-md);
+  align-items: start;
+}
+
+/* ── Column shell ────────────────────────────────────────── */
+.halves-col {
+  display:        flex;
+  flex-direction: column;
+  gap:            6px;
+  background:     var(--card-bg);
+  border-radius:  var(--radius-md);
+  padding:        12px;
+  border:         1px solid var(--border);
+  max-height:     70vh;          /* never taller than 70% of viewport */
+  overflow-y:     auto;
+  overflow-x:     hidden;
+}
+
+/* keep the column header pinned above the scroll area */
+.halves-col .col-header {
+  position:   sticky;
+  top:        0;
+  background: var(--card-bg);
+  z-index:    2;
+  padding-bottom: 8px;
+  margin-bottom:  2px;
+}
+
+/* thin custom scrollbar so it doesn't eat column width */
+.halves-col::-webkit-scrollbar       { width: 4px; }
+.halves-col::-webkit-scrollbar-track { background: transparent; }
+.halves-col::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.halves-col::-webkit-scrollbar-thumb:hover { background: var(--ui-main); }
+
+.col-header {
+  font-size:      0.72rem;
+  font-weight:    700;
+  color:          var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 6px;
+  border-bottom:  1px solid rgba(0, 0, 0, 0.06);
+  margin-bottom:  2px;
+}
+
+/* ── Left column: part1 draggable chips ──────────────────── */
+.half-chip {
+  width:          100%;
+  border-radius:  var(--radius-sm);
+  justify-content: space-between;
+}
+
+.half-chip::after {
+  content:   '→';
+  font-size: 0.75rem;
+  color:     var(--text-muted);
+  flex-shrink: 0;
+}
+
+.half-chip.selected::after {
+  content: '✦';
+  color:   var(--ui-main);
+}
+
+.half-chip.matched {
+  opacity:      0.45;
+  cursor:       default;
+  border-style: dashed;
+  pointer-events: none;
+}
+
+/* ── Right column: part2 drop slots ─────────────────────── */
+.half-slot {
+  display:        flex;
+  flex-direction: column;      /* always column so filled state looks natural */
+  align-items:    flex-start;
+  gap:            3px;
+  padding:        7px 12px;
+  border-radius:  var(--radius-sm);
+  border:         1.5px solid var(--border);
+  background:     var(--surface);
+  font-size:      0.83rem;
+  font-weight:    500;
+  color:          var(--text-main);
+  min-height:     38px;
+  cursor:         pointer;
+  transition:     border-color 0.15s, background 0.15s,
+                  box-shadow 0.15s, transform 0.1s;
+  position:       relative;
+}
+
+.half-slot:hover {
+  border-color: var(--ui-main);
+  background:   var(--surface-alt);
+}
+
+/* ── Click-to-place: targetable highlight ─────────────────── */
+.half-slot.targetable {
+  border-color: var(--ui-main);
+  background:   rgba(34, 44, 175, 0.05);
+  box-shadow:   0 0 0 2px rgba(34, 44, 175, 0.15);
+}
+
+.half-slot.over {
+  border-color: var(--ui-main);
+  background:   #edf2ff;
+  transform:    scale(1.01);
+}
+
+/* ── Matched label (part1 text shown above part2) ─────────── */
+.matched-label {
+  display:      none;             /* hidden until chip placed   */
+  font-size:    0.68rem;
+  font-weight:  700;
+  line-height:  1.2;
+  white-space:  nowrap;
+  overflow:     hidden;
+  text-overflow: ellipsis;
+  max-width:    100%;
+}
+
+/* ── FILLED: chip placed, not yet checked ─────────────────── */
+.half-slot.filled {
+  border-color: var(--ui-main);
+  background:   rgba(34, 44, 175, 0.06);
+  cursor:       default;
+}
+
+.half-slot.filled .matched-label {
+  display: block;
+  color:   var(--ui-main);       /* blue = pending, not yet checked */
+}
+
+.half-slot.filled .slot-text {
+  color:      var(--text-muted);
+  font-size:  0.78rem;
+  font-weight: 400;
+}
+
+/* ── CORRECT: after Check ─────────────────────────────────── */
+.half-slot.correct {
+  border-color:   var(--correct);
+  background:     var(--correct-bg);
+  cursor:         default;
+  pointer-events: none;
+}
+
+.half-slot.correct .matched-label {
+  display: block;
+  color:   var(--correct);
+}
+
+.half-slot.correct .slot-text {
+  color: var(--correct);
+}
+
+/* ── WRONG: after Check ───────────────────────────────────── */
+.half-slot.wrong {
+  border-color: var(--wrong);
+  background:   var(--wrong-bg);
+  animation:    shake 0.35s ease;
+}
+
+.half-slot.wrong .matched-label {
+  display: block;
+  color:   var(--wrong);
+}
+
+.half-slot.wrong .slot-text {
+  color: var(--wrong);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .halves-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .col-left  { order: 1; }
+  .col-right { order: 2; }
+}
